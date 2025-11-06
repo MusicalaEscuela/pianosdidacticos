@@ -1,0 +1,137 @@
+/* Paleta Musicala */
+:root{
+  --azul-mozart:#0C41C4;
+  --violeta-beethoven:#680DBF;
+  --violeta-vivaldi:#5729FF;
+  --magenta-brahms:#CE0071;
+  --blanco-debussy:#F9F9F9;
+  --gris-haydn:#E6E8E8;
+  --tinta:#1d2140;
+  --tinta-suave:#5a5f7e;
+  --borde:#d8dbef;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, Roboto, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  color:var(--tinta);
+  background: radial-gradient(800px 400px at 10% -10%, #eef1ff 0%, #ffffff 50%, #ffffff 100%);
+}
+
+/* Header */
+.site-header{
+  background: linear-gradient(90deg, var(--azul-mozart), var(--violeta-vivaldi));
+  color:#fff;
+  padding:14px 18px;
+  display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{height:44px; width:auto; border-radius:8px; background:#fff}
+h1{font-size:1.1rem; margin:0; font-weight:700}
+
+.toggles{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+
+/* --- Controles segmentados (inputs ocultos + labels como pills) --- */
+.segmented{
+  display:flex; gap:8px; background:#ffffff22; padding:6px;
+  border-radius:14px; backdrop-filter: blur(6px);
+  border: 1px solid #ffffff44;
+}
+.segmented input{position:absolute; opacity:0; pointer-events:none}
+.segmented label{
+  padding:8px 14px; border-radius:10px; color:#fff; cursor:pointer; font-weight:700;
+  letter-spacing:.2px; user-select:none; white-space:nowrap;
+  transition: background .2s ease, box-shadow .2s ease, transform .06s ease;
+  outline: none;
+}
+.segmented label:hover{box-shadow:0 4px 12px #0003}
+.segmented input:checked + label{
+  background: linear-gradient(90deg, #ffffff, #f7f3ff);
+  color: var(--azul-mozart);
+  box-shadow:0 6px 18px #0003;
+  transform: translateY(-1px);
+}
+
+/* Layout principal */
+.container{max-width:1100px; margin:24px auto; padding:0 16px}
+
+.presets{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+.chip{
+  background:#fff; border:2px solid var(--borde); color:var(--tinta);
+  padding:10px 16px; border-radius:14px; cursor:pointer; font-weight:700;
+  box-shadow:0 2px 10px #0001;
+  transition:transform .05s, box-shadow .2s, border-color .2s, background .2s;
+}
+.chip:hover{box-shadow:0 6px 16px #0002; border-color:var(--azul-mozart)}
+.chip.active{border-color:var(--magenta-brahms); background:#fff; box-shadow:0 8px 22px #0003}
+
+.board{
+  background: var(--blanco-debussy); border:1px solid var(--gris-haydn);
+  border-radius:22px; padding:22px; box-shadow: 0 10px 30px #00000012;
+}
+
+/* --- Teclas grandes --- */
+.keyboard{
+  display:flex; gap:14px; justify-content:center; align-items:flex-end; min-height:240px;
+  padding:6px;
+}
+.key{
+  --face:#ffffff; --edge:#e9ecff; --ink:#1c2140;
+  width: clamp(90px, 12vw, 140px);
+  height: clamp(160px, 30vh, 220px);
+  background: var(--face);
+  border:2px solid var(--edge); border-bottom-width:8px;
+  border-radius:20px;
+  display:flex; align-items:flex-end; justify-content:center;
+  padding:12px; cursor:pointer; user-select:none;
+  transition: transform .05s, box-shadow .15s, border-color .1s, filter .15s;
+}
+.key:hover{box-shadow:0 12px 28px #00000018; filter:brightness(1.02)}
+.key:active, .key.active{transform: translateY(3px); border-bottom-width:3px}
+.key .label{
+  font-weight:900; background:#ffffffde; border:1px solid var(--borde);
+  padding:6px 14px; border-radius:999px; backdrop-filter: blur(2px);
+}
+
+/* Tema blanco */
+.theme-white .key{ --face:#ffffff; }
+.theme-white .key .label{ color: var(--azul-mozart); }
+
+/* Tema colores (fondo completo por nota) */
+.theme-colors .key.color-1{ background: linear-gradient(180deg, #F44336, #E53935);  border-color:#eaa7a7 }
+.theme-colors .key.color-2{ background: linear-gradient(180deg, #FFB74D, #FB8C00);  border-color:#f6c58e }
+.theme-colors .key.color-3{ background: linear-gradient(180deg, #FFF176, #FDD835);  border-color:#efe6a2 }
+.theme-colors .key.color-4{ background: linear-gradient(180deg, #81C784, #43A047);  border-color:#a6d8a7 }
+.theme-colors .key.color-5{ background: linear-gradient(180deg, #80CBC4, #26A69A);  border-color:#a7dcd7 }
+.theme-colors .key.color-6{ background: linear-gradient(180deg, #64B5F6, #1E88E5);  border-color:#a8cbee }
+.theme-colors .key.color-7{ background: linear-gradient(180deg, #BA68C8, #8E24AA);  border-color:#d2a1db }
+.theme-colors .key.color-8{ background: linear-gradient(180deg, #F44336, #E53935);  border-color:#eaa7a7 }
+.theme-colors .key .label{ color:#ffffff; border-color:#ffffff66; background:#ffffff22 }
+
+.hint{color:var(--tinta-suave); font-size:1rem; margin:14px 6px 0}
+.site-foot{margin:28px auto 22px; max-width:1100px; padding:0 16px; color:var(--tinta-suave)}
+
+/* Onboarding / activación */
+.onboard{
+  background:#ffffff;
+  border:1px dashed var(--borde);
+  border-radius:16px;
+  padding:14px;
+  margin: 0 0 16px 0;
+  box-shadow: 0 6px 18px #00000010;
+}
+.onboard-content{
+  display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+}
+.onboard-title{font-weight:900; margin:0}
+.onboard-sub{margin:0; color:var(--tinta-suave)}
+.btn-activate{
+  background: linear-gradient(90deg, var(--azul-mozart), var(--violeta-vivaldi));
+  color:#fff; border:0; padding:10px 14px; border-radius:12px; font-weight:800;
+  cursor:pointer; box-shadow:0 6px 18px #0003; transition:transform .06s ease, filter .2s ease;
+}
+.btn-activate:hover{filter:brightness(1.05)}
+.btn-activate:active{transform: translateY(1px)}
+.onboard.hidden{display:none}
